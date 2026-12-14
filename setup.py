@@ -7,7 +7,7 @@ setup(
     version = "0.0.1",
     packages = find_packages("."),
     scripts = ["bin/calls.py"],
-    url = "",
+    url = "https://github.com/Svetlana-Stotskaya/calls",
     license = "Apache-2.0",
     author = "Svetlana Stotskaya",
     author_email = "stotskaya.syu@edu.spbstu.ru",
