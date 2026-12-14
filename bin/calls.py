@@ -16,7 +16,7 @@ if __name__ == "__main__":
     parser_addr.add_argument("-i", "--index", help = "Индекс места проживания")
 
     parser_remove = subparsers.add_parser("remove", help = "Удалить контакт")
-    parser_remove.add_argument("-q", "--query", required = True, help = "Имя человека")
+    parser_remove.add_argument("-n", "--name", required = True, help = "Имя человека")
 
     parser_search = subparsers.add_parser("search", help = "Поиск контакта")
     parser_search.add_argument("-q", "--query", required = True, help = "Имя или телефон человека")
