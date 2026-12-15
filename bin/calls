@@ -4,7 +4,7 @@ import argparse
 import calls
 
 if __name__ == "__main__":
-    book = AddressBook()
+    book = calls.AddressBook()
     parser = argparse.ArgumentParser(description = "Программа, позволяющая записывать контакты и адреса в адресную книгу, хранить, изменять и удалять их.")
     subparsers = parser.add_subparsers(dest = "command", help = "Доступные команды")
     parser_addr = subparsers.add_parser("add", help = "Доступные команды")
