@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 
 import argparse
-import calls
+from calls.address_book import AddressBook
 
 if __name__ == "__main__":
-    book = calls.AddressBook()
+    book = AddressBook()
     parser = argparse.ArgumentParser(description = "Программа, позволяющая записывать контакты и адреса в адресную книгу, хранить, изменять и удалять их.")
     subparsers = parser.add_subparsers(dest = "command", help = "Доступные команды")
-    parser_addr = subparsers.add_parser("add", help = "Доступные команды")
+    parser_addr = subparsers.add_parser("add", help = "Добавить контакт")
     parser_addr.add_argument("-n", "--name", required = True, help = "Имя человека")
     parser_addr.add_argument("-p", "--phone", required = True, help = "Телефон человека")
     parser_addr.add_argument("-e", "--email", required = True, help = "Email человека")
@@ -36,20 +36,22 @@ if __name__ == "__main__":
     if args.command == "add":
         print(book.add_contact(args.name, args.phone, args.email, args.city, args.street, args.index))
     elif args.command == "remove":
-        print(book.remove_contact(args.name))
+        print(book.delete_contact(args.name))
     elif args.command == "search":
-        results = book.search_contacts(args.query)
+        results = book.find_contacts(args.query)
         if results:
             print("Результаты поиска:")
             for result in results:
                 contact = result["contact"]
                 address = result["address"]
-                print(f"Имя: {contact.name}; Телефон: {contact.phone}; Адрес: {contact.email}")
+                print(f"Имя: {contact.name}; Телефон: {contact.phone}; Email: {contact.email}")
                 if address:
                     print(f"Адрес: {address}")
+        else:
+            print("Контакты не найдены.")
     elif args.command == "edit":
         print(book.edit_contact(args.name, args.phone, args.email, args.city, args.street, args.index))
     elif args.command == "export":
-        print(book.export_contact(args.file))
+        print(book.export(args.file))
     else:
         parser.print_help()
