@@ -13,5 +13,5 @@ setup(
     author_email = "stotskaya.syu@edu.spbstu.ru",
     description = "Программа, позволяющая записывать контакты и адреса в адресную книгу, хранить, изменять и удалять их.",
     include_package_data = True,
-    install_requires = ["argparse", "json"]
+    install_requires = []
 )
