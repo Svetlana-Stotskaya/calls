@@ -8,21 +8,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description = "Программа, позволяющая записывать контакты и адреса в адресную книгу, хранить, изменять и удалять их.")
     subparsers = parser.add_subparsers(dest = "command", help = "Доступные команды")
     parser_addr = subparsers.add_parser("add", help = "Добавить контакт")
-    parser_addr.add_argument("-n", "--name", required = True, help = "Имя человека")
-    parser_addr.add_argument("-p", "--phone", required = True, help = "Телефон человека")
-    parser_addr.add_argument("-e", "--email", required = True, help = "Email человека")
+    parser_addr.add_argument("-n", "--name", help = "Имя человека (обязательно)")
+    parser_addr.add_argument("-p", "--phone", help = "Телефон человека (обязательно)")
+    parser_addr.add_argument("-e", "--email", help = "Email человека (обязательно)")
     parser_addr.add_argument("-c", "--city", help = "Город проживания")
     parser_addr.add_argument("-s", "--street", help = "Улица проживания")
     parser_addr.add_argument("-i", "--index", help = "Индекс места проживания")
 
     parser_remove = subparsers.add_parser("remove", help = "Удалить контакт")
-    parser_remove.add_argument("-n", "--name", required = True, help = "Имя человека")
+    parser_remove.add_argument("-n", "--name", help = "Имя человека")
 
     parser_search = subparsers.add_parser("search", help = "Поиск контакта")
-    parser_search.add_argument("-q", "--query", required = True, help = "Имя или телефон человека")
+    parser_search.add_argument("-q", "--query", help = "Имя или телефон человека")
 
     parser_edit = subparsers.add_parser("edit", help = "Редактировать контакт")
-    parser_edit.add_argument("-n", "--name", required = True, help = "Имя человека")
+    parser_edit.add_argument("-n", "--name", help = "Имя человека")
     parser_edit.add_argument("-p", "--phone", help = "Новый телефон человека")
     parser_edit.add_argument("-e", "--email", help = "Новый email человека")
     parser_edit.add_argument("-c", "--city", help = "Новый город")
@@ -34,24 +34,37 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     if args.command == "add":
-        print(book.add_contact(args.name, args.phone, args.email, args.city, args.street, args.index))
-    elif args.command == "remove":
-        print(book.delete_contact(args.name))
-    elif args.command == "search":
-        results = book.find_contacts(args.query)
-        if results:
-            print("Результаты поиска:")
-            for result in results:
-                contact = result["contact"]
-                address = result["address"]
-                print(f"Имя: {contact.name}; Телефон: {contact.phone}; Email: {contact.email}")
-                if address:
-                    print(f"Адрес: {address}")
+        if args.name and args.phone and args.email:
+            print(book.add_contact(args.name, args.phone, args.email, args.city, args.street, args.index))
         else:
-            print("Контакты не найдены.")
+            print("Надо обязательно ввести имя, телефон и email!")
+    elif args.command == "remove":
+        if args.name:
+            print(book.delete_contact(args.name))
+        else:
+            print("Введите имя, контакт которого хотите удалить!")
+    elif args.command == "search":
+        if args.query:
+            results = book.find_contacts(args.query)
+            if results:
+                print("Результаты поиска:")
+                for result in results:
+                    contact = result["contact"]
+                    address = result["address"]
+                    print(f"Имя: {contact.name}; Телефон: {contact.phone}; Email: {contact.email}")
+                    if address:
+                        print(f"Адрес: {address}")
+            else:
+                print("Контакты не найдены.")
+        else:
+            print("Введите тот текст, где надо найти контакты!")
     elif args.command == "edit":
-        print(book.edit_contact(args.name, args.phone, args.email, args.city, args.street, args.index))
+        if args.name:
+            print(book.edit_contact(args.name, args.phone, args.email, args.city, args.street, args.index))
+        else:
+            print("Введите имя, чтобы понять, какой контакт редактировать!")
     elif args.command == "export":
         print(book.export(args.file))
     else:
         parser.print_help()
+
