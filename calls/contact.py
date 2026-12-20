@@ -15,6 +15,30 @@ class Contact:
         self._phone = phone
         self._email = email
 
+    @property
+    def name(self):
+        """
+        Метод, возвращающий имя.
+        :return: Имя человека.
+        """
+        return self._name
+
+    @property
+    def phone(self):
+        """
+        Метод, возвращающий номер телефона.
+        :return: Телефон человека.
+        """
+        return self._phone
+
+    @property
+    def email(self):
+        """
+        Метод, возвращающий email.
+        :return: Email человека.
+        """
+        return self._email
+
     def __str__(self):
         """
         Метод, возвращающий строку с описанием контактов данного человека.
