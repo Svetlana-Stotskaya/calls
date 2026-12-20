@@ -17,6 +17,38 @@ class Address:
         self._city = city
         self._index = index
 
+    @property
+    def name(self):
+        """
+        Метод, возвращающий имя.
+        :return: Имя человека.
+        """
+        return self._name
+
+    @property
+    def street(self):
+        """
+        Метод, возвращающий улицу.
+        :return: Улица, где живёт человек.
+        """
+        return self._street
+
+    @property
+    def city(self):
+        """
+        Метод, возвращающий город.
+        :return: Город, где живёт человека.
+        """
+        return self._city
+
+    @property
+    def index(self):
+        """
+        Метод, возвращающий индекс.
+        :return: Индекс дома человека.
+        """
+        return self._index
+
     def __str__(self):
         """
         Метод, возвращающий строку с описанием адреса данного человека.
