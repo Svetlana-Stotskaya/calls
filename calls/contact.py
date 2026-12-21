@@ -23,6 +23,15 @@ class Contact:
         """
         return self._name
 
+    @name.setter
+    def name(self, value):
+        """
+        Метод, позволяющий установить новое имя человека.
+        :param value: Новое имя.
+        :return: None
+        """
+        self._name = value
+
     @property
     def phone(self):
         """
@@ -31,6 +40,15 @@ class Contact:
         """
         return self._phone
 
+    @phone.setter
+    def phone(self, value):
+        """
+        Метод, позволяющий установить новый номер телефона для человека.
+        :param value: Новый номер телефона.
+        :return: None
+        """
+        self._phone = value
+
     @property
     def email(self):
         """
@@ -38,6 +56,15 @@ class Contact:
         :return: Email человека.
         """
         return self._email
+
+    @email.setter
+    def email(self, value):
+        """
+        Метод, позволяющий установить новый email для человека.
+        :param value: Новый email.
+        :return: None
+        """
+        self._email = value
 
     def __str__(self):
         """
