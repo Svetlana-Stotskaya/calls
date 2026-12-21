@@ -33,6 +33,15 @@ class Address:
         """
         return self._street
 
+    @street.setter
+    def street(self, value):
+        """
+        Метод, позволяющий установить новую улицу для проживания человека.
+        :param value: Новая улица.
+        :return: None
+        """
+        self._street = value
+
     @property
     def city(self):
         """
@@ -41,6 +50,15 @@ class Address:
         """
         return self._city
 
+    @city.setter
+    def city(self, value):
+        """
+        Метод, позволяющий установить новый город для проживания человека.
+        :param value: Новый город.
+        :return: None
+        """
+        self._city = value
+
     @property
     def index(self):
         """
@@ -48,6 +66,15 @@ class Address:
         :return: Индекс дома человека.
         """
         return self._index
+
+    @index.setter
+    def index(self, value):
+        """
+        Метод, позволяющий установить новый индекс для проживания человека.
+        :param value: Новый индекс.
+        :return: None
+        """
+        self._index = value
 
     def __str__(self):
         """
