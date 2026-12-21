@@ -160,9 +160,9 @@ class AddressBook:
                 for contact in self._contacts:
                     addr = self.find_address_by_name(contact.name)
                     if addr:
-                        addr.str = str(addr)
+                        addr_str = str(addr)
                     else:
-                        addr.str = "Адрес не указан!"
+                        addr_str = "Адрес не указан!"
                     file.write(f"Имя: {contact.name}; Телефон: {contact.phone}; Email: {contact.email}; Адрес: {addr_str}\n")
             return f"Данные экспортированы в {filepath}."
         except Exception as e:
