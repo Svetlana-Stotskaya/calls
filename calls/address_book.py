@@ -67,6 +67,9 @@ class AddressBook:
         :param index: Индекс дома, где живёт человек.
         :return: Строка с сообщением, что контакт добавлен.
         """
+        for contact in self._contacts:
+            if contact.name == name:
+                return f"Контакт с именем {name} уже существует."
         self._contacts.append(Contact(name, phone, email))
         if street or city or index:
             existing_address = self.find_address_by_name(name)
