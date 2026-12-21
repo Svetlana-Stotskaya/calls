@@ -19,7 +19,7 @@ if __name__ == "__main__":
     parser_remove.add_argument("-n", "--name", help = "Имя человека")
 
     parser_search = subparsers.add_parser("search", help = "Поиск контакта")
-    parser_search.add_argument("-q", "--query", help = "Имя или телефон человека")
+    parser_search.add_argument("-q", "--query", help = "Текст с именем или телефоном человека")
 
     parser_edit = subparsers.add_parser("edit", help = "Редактировать контакт")
     parser_edit.add_argument("-n", "--name", help = "Имя человека")
@@ -48,9 +48,8 @@ if __name__ == "__main__":
             results = book.find_contacts(args.query)
             if results:
                 print("Результаты поиска:")
-                for result in results:
-                    contact = result["contact"]
-                    address = result["address"]
+                for contact in results:
+                    address = book.find_address_by_name(contact.name)
                     print(f"Имя: {contact.name}; Телефон: {contact.phone}; Email: {contact.email}")
                     if address:
                         print(f"Адрес: {address}")
